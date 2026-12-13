@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "Tranki",
+    "tagline": "Finanzas del hogar claras, sin contraseñas bancarias.",
+    "sliceStatus": "Base inicial lista: dominio CLP, reconciliación determinista y adaptador inicial de Banco Falabella."
+  },
+  "categories": {
+    "groceries": "Supermercado",
+    "housing": "Vivienda",
+    "transport": "Transporte",
+    "utilities": "Cuentas básicas",
+    "delivery": "Delivery",
+    "subscriptions": "Suscripciones",
+    "income": "Ingresos",
+    "other": "Otros"
+  }
+}

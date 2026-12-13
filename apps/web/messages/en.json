@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "Tranki",
+    "tagline": "Clear household finances, zero bank passwords.",
+    "sliceStatus": "Initial foundation ready: CLP domain, deterministic reconciliation, and starter Banco Falabella adapter."
+  },
+  "categories": {
+    "groceries": "Groceries",
+    "housing": "Housing",
+    "transport": "Transport",
+    "utilities": "Utilities",
+    "delivery": "Delivery",
+    "subscriptions": "Subscriptions",
+    "income": "Income",
+    "other": "Other"
+  }
+}
