@@ -29,6 +29,22 @@ export interface Member {
   locale: Locale;
 }
 
+export interface HouseholdInvitation {
+  id: string;
+  householdId: string;
+  invitedByMemberId: string;
+  invitedEmail: string;
+  token: string;
+  expiresAt: string;
+  acceptedAt: string | null;
+}
+
+export interface MemberContext {
+  member: Member;
+  household: Household;
+  householdMembers: Member[];
+}
+
 export interface Account {
   id: string;
   householdId: string;

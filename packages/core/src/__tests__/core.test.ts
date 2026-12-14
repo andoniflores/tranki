@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { parseChileanDate, parseClpAmount } from "../chilean";
 import { reconcileStatement } from "../reconcile";
+import {
+  acceptHouseholdInviteInputSchema,
+  createHouseholdInputSchema,
+  createHouseholdInviteInputSchema,
+  updateMemberLocaleInputSchema,
+} from "../schemas";
 
 describe("parseClpAmount", () => {
   it("parses formatted CLP positive and negative values into integers", () => {
@@ -78,5 +84,58 @@ describe("reconcileStatement", () => {
     expect(result.reconciled).toBe(false);
     expect(result.expectedClosingBalance).toBe(75_000);
     expect(result.delta).toBe(5_000);
+  });
+});
+
+describe("household & member schemas", () => {
+  it("trims household creation inputs and defaults locale to es", () => {
+    const parsed = createHouseholdInputSchema.parse({
+      householdName: "  Casa Flores  ",
+      displayName: "  Andoni ",
+    });
+
+    expect(parsed).toEqual({
+      householdName: "Casa Flores",
+      displayName: "Andoni",
+      locale: "es",
+    });
+  });
+
+  it("normalizes invitation email to lowercase and rejects invalid emails", () => {
+    expect(
+      createHouseholdInviteInputSchema.parse({ email: "  Partner@Example.CL " }),
+    ).toEqual({ email: "partner@example.cl" });
+
+    expect(() =>
+      createHouseholdInviteInputSchema.parse({ email: "not-an-email" }),
+    ).toThrow();
+  });
+
+  it("validates invite acceptance token length and member locale updates", () => {
+    expect(
+      acceptHouseholdInviteInputSchema.parse({
+        token: "1234567890abcdef",
+        displayName: "Camila",
+        locale: "en",
+      }),
+    ).toEqual({
+      token: "1234567890abcdef",
+      displayName: "Camila",
+      locale: "en",
+    });
+
+    expect(() =>
+      acceptHouseholdInviteInputSchema.parse({
+        token: "short",
+        displayName: "Camila",
+      }),
+    ).toThrow();
+
+    expect(updateMemberLocaleInputSchema.parse({ locale: "en" })).toEqual({
+      locale: "en",
+    });
+    expect(() =>
+      updateMemberLocaleInputSchema.parse({ locale: "pt" }),
+    ).toThrow();
   });
 });
