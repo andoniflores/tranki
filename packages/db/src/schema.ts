@@ -10,6 +10,9 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
+import { authUsers } from "./auth-schema";
+
+export * from "./auth-schema";
 
 export const localeEnum = pgEnum("locale", ["es", "en"]);
 export const memberRoleEnum = pgEnum("member_role", ["owner", "member"]);
@@ -36,6 +39,10 @@ export const members = pgTable(
   "members",
   {
     id: uuid("id").defaultRandom().primaryKey(),
+    authUserId: text("auth_user_id")
+      .notNull()
+      .unique()
+      .references(() => authUsers.id, { onDelete: "cascade" }),
     householdId: uuid("household_id")
       .notNull()
       .references(() => households.id, { onDelete: "cascade" }),
@@ -46,6 +53,28 @@ export const members = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [index("members_household_idx").on(t.householdId)],
+);
+
+export const householdInvitations = pgTable(
+  "household_invitations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => households.id, { onDelete: "cascade" }),
+    invitedByMemberId: uuid("invited_by_member_id")
+      .notNull()
+      .references(() => members.id, { onDelete: "cascade" }),
+    invitedEmail: text("invited_email").notNull(),
+    token: text("token").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("household_invitations_household_idx").on(t.householdId),
+    index("household_invitations_email_idx").on(t.invitedEmail),
+  ],
 );
 
 export const accounts = pgTable(

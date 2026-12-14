@@ -4,6 +4,7 @@ import postgres from "postgres";
 import * as schema from "./schema";
 
 export * from "./schema";
+export * from "./households";
 
 export type Database = ReturnType<typeof createDb>;
 

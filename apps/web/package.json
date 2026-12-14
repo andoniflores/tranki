@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,6 +15,7 @@
     "@tranki/core": "workspace:*",
     "@tranki/db": "workspace:*",
     "@tranki/parsers": "workspace:*",
+    "better-auth": "^1.7.30",
     "next": "^16.5.1",
     "next-intl": "^4.17.2",
     "react": "^19.0.0",
